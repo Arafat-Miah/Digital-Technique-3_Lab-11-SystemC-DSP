@@ -8,9 +8,9 @@ Unlike previous labs that focused on hand-writing structural Register-Transfer L
 
 ## Files Included
 - `dsp_unit.cpp` — The core SystemC processing implementation featuring the shift-register delay line, the MAC loop, and the scaling logic.
-- `images/dsp_unit_systemc_wave_T3.png` — QuestaSim Waveform proving flawless volume scaling and bypass operation.
-- `images/dsp_unit_systemc_wave_T4.png` — QuestaSim Waveform showing the exact impulse response (sinc function ripple) of the 49-tap FIR filter.
-- `images/dsp_unit_systemc_wave_T5.png` — QuestaSim Waveform demonstrating the Low-Pass Filter (LPF) frequency sweep attenuation.
+- `dsp_unit_systemc_wave_T3.png` — QuestaSim Waveform proving flawless volume scaling and bypass operation.
+- `dsp_unit_systemc_wave_T4.png` — QuestaSim Waveform showing the exact impulse response (sinc function ripple) of the 49-tap FIR filter.
+- `dsp_unit_systemc_wave_T5.png` — QuestaSim Waveform demonstrating the Low-Pass Filter (LPF) frequency sweep attenuation.
 
 ---
 
