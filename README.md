@@ -1,12 +1,11 @@
-# DSP Unit SystemC Modeling for High-Level Synthesis (Lab 11)
+# Week 11: DSP Unit SystemC Modeling for High-Level Synthesis
 
-
-## Overview
+## 📖 Overview
 This repository contains the advanced C++ / SystemC implementation of a **Digital Signal Processing (DSP) unit** developed for **Digital Technique 3**. 
 
 Unlike previous labs that focused on hand-writing structural Register-Transfer Level (RTL) code in Verilog/SystemVerilog, this week's focus was entirely on **High-Level Synthesis (HLS)**. Using SystemC, the mathematical "brain" of the audio pipeline was modeled at a higher level of abstraction. The DSP unit is responsible for processing 24-bit stereo audio streams by applying a programmable 49-tap Finite Impulse Response (FIR) filter and performing dynamic, artifact-free volume scaling.
 
-## Files Included
+## 📂 Files Included
 - `dsp_unit.cpp` — The core SystemC processing implementation featuring the shift-register delay line, the MAC loop, and the scaling logic.
 - `dsp_unit_systemc_wave_T3.png` — QuestaSim Waveform proving flawless volume scaling and bypass operation.
 - `dsp_unit_systemc_wave_T4.png` — QuestaSim Waveform showing the exact impulse response (sinc function ripple) of the 49-tap FIR filter.
@@ -33,21 +32,25 @@ A critical design implementation was the use of SystemC's arbitrary precision ty
 ### Scaling & Bypass Test (T3)
 Verified the volume scaling logic with the FIR filter bypassed. The waveform shows the left channel (`audio0_out`) smoothly fading *in* from zero to maximum amplitude, while the right channel (`audio1_out`) smoothly fades *out*. This proved the `(acc * level) >> 46` logic works flawlessly.
 
-**Figure 11.1 — Scaling Filters OFF** ![T3 Scaling](dsp_unit_systemc_wave_T3.png)
+![T3 Scaling](dsp_unit_systemc_wave_T3.png)
+*Figure 1: QuestaSim waveform demonstrating the volume scaling logic with the FIR filters bypassed (Test T3).*
 
 ### FIR Impulse Response (T4)
 Verified the mathematical accuracy of the FIR filter. The testbench fired a single, maximum-amplitude sample (an impulse) into the left channel, then the right, and then both. The output perfectly traced the shape of the programmed sinc-function coefficients for exactly 49 samples, proving the MAC loop and channel isolation are perfect.
 
-**Figure 11.2 — Filter Impulse Response** ![T4 Impulse](dsp_unit_systemc_wave_T4.png)
+![T4 Impulse](dsp_unit_systemc_wave_T4.png)
+*Figure 2: QuestaSim waveform showing the exact impulse response (sinc function ripple) of the 49-tap FIR filter (Test T4).*
 
 ### FIR Low-Pass Filter Sweep (T5)
 Verified the frequency-domain behavior of the DSP. A continuous frequency sweep (chirp) was injected exclusively into the left channel (`audio0_in`). As the input frequency increased (waves compressing), the output amplitude correctly attenuated to zero, demonstrating textbook Low-Pass Filter (LPF) behavior while the right channel remained perfectly flat (zero cross-talk).
 
-**Figure 11.3 — FIR0 Frequency Sweep** ![T5 Sweep](dsp_unit_systemc_wave_T5.png)
+![T5 Sweep](dsp_unit_systemc_wave_T5.png)
+*Figure 3: QuestaSim waveform demonstrating the Low-Pass Filter (LPF) frequency sweep attenuation (Test T5).*
 
 ---
 
 ## 11.3 Observations and Learning
+
 ### What I observed
 - **The Speed of Bit Growth in DSP:** I observed how rapidly data widths explode in digital signal processing. A simple 24-bit audio wave quickly turned into a 78-bit massive number just by passing through a standard FIR filter and a volume knob. 
 - **The Value of High-Level Synthesis:** Writing this complex mathematical pipeline in C++ was significantly faster and more intuitive than attempting to manually track 80-bit adders and shift-registers in raw SystemVerilog. 
@@ -56,7 +59,17 @@ Verified the frequency-domain behavior of the DSP. A continuous frequency sweep 
 - The fundamental architecture of a **SystemC** design environment, including how header definitions (`.h`), implementation files (`.cpp`), and the `sc_main` testbench all link together to simulate hardware.
 - How to utilize SystemC arbitrary precision data types (like `sc_bigint<N>`) to solve bit-overflow bugs that would otherwise cause total audio failure and heavy static.
 
---
+---
+
+## Disclaimer
+This repository contains **only a portion of the full laboratory project** and is shared **solely for demonstration and portfolio purposes**.
+
+It is **not intended to be used as a solution reference** for academic coursework or assessments.  
+Any reuse should be for learning or professional evaluation only.
+
+---
 
 ## Author
-Arafat Miah
+**Arafat Miah,**  
+Master of Science Student, Electronics  
+University of Oulu
