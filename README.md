@@ -1,7 +1,5 @@
 # DSP Unit SystemC Modeling for High-Level Synthesis (Lab 11)
 
-## Repository
-**Recommended name:** `Digital-Technique-3_Lab-11-SystemC-DSP`
 
 ## Overview
 This repository contains the advanced C++ / SystemC implementation of a **Digital Signal Processing (DSP) unit** developed for **Digital Technique 3**. 
