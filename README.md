@@ -33,17 +33,17 @@ A critical design implementation was the use of SystemC's arbitrary precision ty
 ### Scaling & Bypass Test (T3)
 Verified the volume scaling logic with the FIR filter bypassed. The waveform shows the left channel (`audio0_out`) smoothly fading *in* from zero to maximum amplitude, while the right channel (`audio1_out`) smoothly fades *out*. This proved the `(acc * level) >> 46` logic works flawlessly.
 
-**Figure 11.1 — Scaling Filters OFF** ![T3 Scaling](images/dsp_unit_systemc_wave_T3.png)
+**Figure 11.1 — Scaling Filters OFF** ![T3 Scaling](dsp_unit_systemc_wave_T3.png)
 
 ### FIR Impulse Response (T4)
 Verified the mathematical accuracy of the FIR filter. The testbench fired a single, maximum-amplitude sample (an impulse) into the left channel, then the right, and then both. The output perfectly traced the shape of the programmed sinc-function coefficients for exactly 49 samples, proving the MAC loop and channel isolation are perfect.
 
-**Figure 11.2 — Filter Impulse Response** ![T4 Impulse](images/dsp_unit_systemc_wave_T4.png)
+**Figure 11.2 — Filter Impulse Response** ![T4 Impulse](dsp_unit_systemc_wave_T4.png)
 
 ### FIR Low-Pass Filter Sweep (T5)
 Verified the frequency-domain behavior of the DSP. A continuous frequency sweep (chirp) was injected exclusively into the left channel (`audio0_in`). As the input frequency increased (waves compressing), the output amplitude correctly attenuated to zero, demonstrating textbook Low-Pass Filter (LPF) behavior while the right channel remained perfectly flat (zero cross-talk).
 
-**Figure 11.3 — FIR0 Frequency Sweep** ![T5 Sweep](images/dsp_unit_systemc_wave_T5.png)
+**Figure 11.3 — FIR0 Frequency Sweep** ![T5 Sweep](dsp_unit_systemc_wave_T5.png)
 
 ---
 
